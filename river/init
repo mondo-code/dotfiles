@@ -5,12 +5,12 @@ SCRIPTS="$HOME/.config/river/scripts"
 riverctl map normal Super Return spawn foot
 riverctl map normal Super D spawn fuzzel
 riverctl map normal Super E spawn "foot lf"
-riverctl map normal Super B spawn "chromium --force-dark-mode --enable-blink-features=MiddleClickAutoscroll" 
-riverctl map normal Super+Shift R spawn "$SCRIPTS/randwall"
+riverctl map normal Super B spawn "brave-browser-stable"
 riverctl map normal Super+Shift S spawn "$SCRIPTS/screenshot"
+riverctl map normal Super+Shift R spawn "$SCRIPTS/randwall"
 riverctl map normal Super+Shift C spawn "$SCRIPTS/fuzzel-calc"
 riverctl map normal Super+Shift B spawn "$SCRIPTS/get-bookmark"
-riverctl map normal Super+Shift Y spawn "wl-color-picker clipboard"
+riverctl map normal Super+Shift Y spawn "$SCRIPTS/wl-color-picker.sh clipboard"
 riverctl map normal Super+Control A spawn "foot wiremix"
 riverctl map normal Super+Control G spawn "$SCRIPTS/toggle-gammastep" 
 riverctl map normal Super+Control I spawn "$SCRIPTS/toggle-swayidle" 
@@ -47,13 +47,11 @@ riverctl map normal Super Period focus-output DP-1
 riverctl map normal Super Comma focus-output DP-3 
 
 # Super+Shift+{Period,Comma} to send the focused view to the next/previous output
-riverctl map normal Super+Shift Period send-to-output next
-riverctl map normal Super+Shift Comma send-to-output previous
+riverctl map normal Super+Shift Period send-to-output right 
+riverctl map normal Super+Shift Comma send-to-output left 
 
 # bump the focused view to the top of the layout stack
 riverctl map normal Super+Shift Return zoom
-
-# Super+H and Super+L to decrease/increase the main ratio of rivertile(1)
 
 # Super+Alt+{H,J,K,L} to move views
 riverctl map normal Super+Alt H move left 100
@@ -136,7 +134,6 @@ riverctl map normal Super+Shift P set-view-tags ${scratch_tag}
 all_but_scratch_tag=$(( ((1 << 32) - 1) ^ $scratch_tag ))
 riverctl spawn-tagmask ${all_but_scratch_tag}
 
-
 # Various media key mapping examples for both normal and locked mode which do
 # not have a modifier
 for mode in normal locked
@@ -173,46 +170,21 @@ riverctl set-cursor-warp on-focus-change
 riverctl focus-follows-cursor normal
 riverctl allow-tearing enabled
 
-riverctl background-color 0x111111
-riverctl border-color-focused 0x4488ffff
-# riverctl border-color-focused 0x941729ff
-riverctl border-color-unfocused 0x444444cc
-riverctl border-color-urgent 0xf54927cc
+# everforest
+riverctl background-color 0x1e2326
+#riverctl border-color-focused 0xa7c080
+riverctl border-color-focused 0x7fbbb3
+riverctl border-color-unfocused 0x4f5b58
+riverctl border-color-urgent 0xe67e80
+
 riverctl border-width 1 
 
 riverctl default-layout rivercarro 
-rivercarro -no-smart-gaps -outer-gaps 6 -main-ratio 0.5 -per-tag &
+
+bash $HOME/.config/river/autostart.sh
 
 # necessary programs
-riverctl spawn dunst 
-riverctl spawn kanshi
-riverctl spawn "~/.config/river/scripts/riverstatus | dam"
-
 # custom setup for my system
-riverctl spawn "wbg $HOME/.cache/wallpaper -s"
-riverctl spawn "$SCRIPTS/display-align"
-wlr-randr --output DP-3 --mode 2560x1440@239.970001 --pos 0,0 --output DP-1 --mode 1920x1080@144.001007 --pos 2560,0
 riverctl xcursor-theme Adwaita
 
-systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
-systemctl --user restart xdg-desktop-portal
-dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=river
-
-# old non-systemd stuff
-# if [ -z "$DBUS_SESSION_BUS_ADDRESS" ]; then
-#     eval $(dbus-launch --sh-syntax --exit-with-session)
-# fi
-
-# exec dbus-daemon --session --address=unix:path=$XDG_RUNTIME_DIR/bus
-# exec dbus-update-activation-environment DISPLAY  WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=River
-
-# /usr/libexec/xdg-desktop-portal &
-# /usr/libexec/xdg-desktop-portal-wlr &
-# /usr/libexec/xdg-desktop-portal-termfilechooser &
-
-# idle management
-swayidle -w \
-  timeout 900 'wlopm --off "*"' \
-  resume       'sleep 1 && wlopm --on "*"' \
-  before-sleep 'wlopm --off "*"' \
-  timeout 1800 'sleep 1 && systemctl suspend'
+dbus-launch pipewire

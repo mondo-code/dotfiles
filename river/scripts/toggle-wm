@@ -1,0 +1,21 @@
+#!/bin/bash
+
+RIVER_SCRIPTS=$HOME/.config/river/scripts
+
+pgrep -x kwm >/dev/null 2>&1
+KWM_ACTIVE=$?
+
+pgrep -x mrwm >/dev/null 2>&1
+MRWM_ACTIVE=$?
+
+if [ $KWM_ACTIVE -eq 0 ] && [ $MRWM_ACTIVE -ne 0 ]; then
+	pkill kwm
+	sleep 2
+	mrwm
+elif [ $MRWM_ACTIVE -eq 0 ] && [ $KWM_ACTIVE -ne 0 ]; then
+	pkill mrwm
+	sleep 2
+	$RIVER_SCRIPTS/riverstatus | kwm
+else
+	notify-send -t 4000 'Error while toggling WM'
+fi

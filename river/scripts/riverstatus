@@ -6,10 +6,11 @@ disk_free() {
 
 while true; do
 	pgrep -x swayidle >/dev/null && idle_enabled="on" || idle_enabled="off"
-	cpu_usage=$(top -bn1 | grep "Cpu(s)" | sed "s/.*, *\([0-9.]*\)%* id.*/\1/" | awk '{print 100 - $1"%"}')
+
+	disk=$(df -h /home --output=avail | tail -1 | tr -d ' ')
 	memory="$(free -h | sed -n "2s/\([^ ]* *\)\{2\}\([^ ]*\).*/\2/p")"
-	disk=$(disk_free)
 	current_time=$(date +"%m/%d/%Y %I:%M %p")
-	cat <<< "λ $idle_enabled │ π $cpu_usage │ μ $memory │ σ $disk │ τ $current_time"
+
+	cat <<< "λ $idle_enabled | μ $memory | σ $disk | τ $current_time"
 	sleep 2 
 done

@@ -1,0 +1,65 @@
+* {
+	font-family: "Iosevka";
+	font-size: 14px;
+	font-weight: bold;
+	border-radius: 0px;
+}
+
+window#waybar {
+	min-height: 0;
+	margin-bottom: 0px;
+	background-color: #1e2326;
+	border: 1px solid #4f5b58;
+	color: #d3c6aa;
+}
+
+.modules-left {
+	padding: 0px 2px;
+	border-left: 1px solid #4f5b58;
+	border-top: 1px solid #4f5b58;
+	border-bottom: 1px solid #4f5b58;
+	background-color: #1e2326;
+}
+
+.modules-center {
+	padding: 0px 2px;
+	/* border: 1px solid #4f5b58; */
+	border-top: 1px solid #4f5b58;
+	border-bottom: 1px solid #4f5b58;
+	background-color: #1e2326;
+}
+
+.modules-right {
+	padding: 0px 2px;
+	/* border: 1px solid #4f5b58; */
+	border-right: 1px solid #4f5b58;
+	border-top: 1px solid #4f5b58;
+	border-bottom: 1px solid #4f5b58;
+	background-color: #1e2326;
+}
+
+#tags button {
+	margin: 4px;
+	padding: 0px 1px;
+	color: #7a8478;
+}
+
+#tags button.occupied {
+	margin: 4px;
+	padding: 0px 1px;
+	color: #d3c6aa;
+}
+
+#tags button.focused {
+	background-color: #7fbbb3;
+	color: #1e2326;
+}
+
+#layout {
+	padding: 0px 2px;
+	color: #e69875;
+}
+
+#custom.separator {
+	color: #7a8478
+}

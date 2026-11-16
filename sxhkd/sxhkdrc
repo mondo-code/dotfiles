@@ -4,11 +4,11 @@
 
 # browser
 super + b
-	firefox
+	brave-browser-stable
 
 # terminal emulator
 super + Return
-	st
+	alacritty
 
 # program launcher
 super + d 
@@ -36,14 +36,12 @@ super + shift + s
 super + e
 	st lf
 
+super + ctrl + e
+	bspc quit
+
 #
 # bspwm hotkeys
 #
-
-# focus desktop if available on monitor, otherwise get through swap
-# if desktop is active on another monitor, focused and active desktops are swapped, and focus stays on focused monitor.
-super + {1-9}
-	bspc desktop --focus focused:^{1-9}
 
 # quit/restart bspwm
 super + alt + {q,r}
@@ -113,7 +111,9 @@ super + {_,shift + }{1-9}
 
 # Move window to other monitor
 super + shift + {comma,period}
-	bspc node -m {prev,next} 
+	bspc node -d {prev,next}:^$(bspc query -D -d focused --names)
+	# old bind that sends to selected workspace instead of matching workspace
+	# bspc node -m {prev,next}
 
 # monitor focus binds (i'm used to dwm/river)
 super + {comma,period}

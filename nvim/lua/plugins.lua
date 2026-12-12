@@ -3,14 +3,39 @@ vim.pack.add({
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter" },
 	{ src = "https://github.com/neovim/nvim-lspconfig" },
 	{ src = "https://github.com/nvim-tree/nvim-web-devicons" },
-	{ src = "https://github.com/lervag/vimtex" },
 	{ src = "https://github.com/rafamadriz/friendly-snippets" },
-	{ src = "https://github.com/WTFox/jellybeans.nvim" },
-	{ src = "https://github.com/ellisonleao/gruvbox.nvim" },
-	{ src = "https://github.com/xiyaowong/transparent.nvim" }
+	{ src = "https://github.com/brenoprata10/nvim-highlight-colors" },
+	{ src = "https://github.com/xiyaowong/transparent.nvim" },
+	{ src = "https://github.com/sainnhe/everforest" },
+	{ src = "https://github.com/LunarVim/bigfile.nvim" },
+	{ src = "https://github.com/kaarmu/typst.vim" },
+
+	-- markdown stuff
+	{ src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
+	{ src = "https://gitlab.com/dkarter/bullets.vim" },
+	{ src = "https://github.com/artempyanykh/marksman" },
 })
+
+-- require('nvim-treesitter').install {'go', 'zig'}
+
+require("bigfile").setup {
+  filesize = 1024, -- size of the file in MiB, the plugin round file sizes to the closest MiB
+  pattern = { "*" }, -- autocmd pattern or function see <### Overriding the detection of big files>
+  features = { -- features to disable
+    "indent_blankline",
+    "illuminate",
+    "lsp",
+    "treesitter",
+    "syntax",
+    "matchparen",
+    "vimopts",
+    "filetype",
+  },
+}
+
+require('nvim-highlight-colors').setup({})
 vim.g.vimtex_view_method = "zathura"
-require('gruvbox').setup()
+
 vim.pack.add({
     { src = "https://github.com/ibhagwan/fzf-lua" },
 })
@@ -76,17 +101,15 @@ vim.pack.add({
 	{ src = "https://github.com/nvim-lualine/lualine.nvim" },
 })
 require("lualine").setup({
-	options = {
-		component_separators = "",
-		section_separators = "",
-	},
 	sections = {
-		lualine_a = {},
-		lualine_b = {'branch', 'diff', 'diagnostics', 'filename'},
-		lualine_c = {'buffers'},
-		lualine_x = {'encoding', 'fileformat', 'filetype'},
-		lualine_y = {'location', 'progress'},
-		lualine_z = {}
+		lualine_a = {
+			{
+				"buffers",
+				show_filename_only = true,
+				show_modified_status = true,
+				mode = 0,
+			},
+	},
 	},
 })
 
@@ -106,3 +129,13 @@ vim.keymap.set("n", "<leader>cs", "<cmd>Trouble symbols toggle focus=false<cr>",
 vim.keymap.set("n", "<leader>cl", "<cmd>Trouble lsp toggle focus=false win.position=right<cr>", { desc = "LSP Definitions / references / ..." })
 vim.keymap.set("n", "<leader>xL", "<cmd>Trouble loclist toggle<cr>",            { desc = "Location List (Trouble)" })
 vim.keymap.set("n", "<leader>xQ", "<cmd>Trouble qflist toggle<cr>",             { desc = "Quickfix List (Trouble)" })
+
+-- leetcode
+vim.pack.add({
+	{ src = "https://github.com/nvim-lua/plenary.nvim" },
+	{ src = "https://github.com/MunifTanjim/nui.nvim" },
+	{ src = "https://github.com/kawre/leetcode.nvim", opts = { lang = "golang" } }
+})
+require("leetcode").setup({
+	lang = "golang",
+})

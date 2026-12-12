@@ -11,7 +11,7 @@ vim.opt.smartindent = true
 vim.opt.autoindent = true
 vim.opt.hlsearch = false
 vim.opt.incsearch = true
-vim.opt.scrolloff = 4 
+vim.opt.scrolloff = 2 
 vim.opt.updatetime = 50
 vim.opt.termguicolors = true
 vim.cmd[[set mouse=]]
@@ -37,13 +37,19 @@ vim.keymap.set('n', '<C-L>', '<cmd>bnext<CR>')
 vim.keymap.set('n', '<C-H>', '<cmd>bprev<CR>')
 vim.keymap.set('n', '<C-W>d', '<cmd>bd<CR>')
 
+-- treesitter
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = { 'go', 'zig', 'zon' },
+  callback = function() vim.treesitter.start() end,
+})
+
 -- LSP stuff
 vim.lsp.enable({
 	"pyright",
 	"lua_ls",
 	"clangd",
 	"gopls",
-	"v-analyzer",
+	"tinymist",
 	"rust-analyzer",
 	"zls"
 })
@@ -74,5 +80,7 @@ vim.diagnostic.config({
 
 -- colors/visual stuff
 vim.o.background = "dark"
-require('transparent').clear_prefix('lualine')
-vim.cmd.colorscheme('jellybeans')
+-- require('transparent').clear_prefix('lualine')
+vim.g.everforest_disable_italic_comment = 1 
+vim.g.everforest_transparent_background = 1 
+vim.cmd.colorscheme('everforest')
